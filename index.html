@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Dashboard</title>
+
+  <!-- خطوط جوجل: JetBrains Mono لكل شي رقمي/تقني، Inter للنصوص العادية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== الهيدر ===== -->
+  <header class="header">
+    <div class="scan-line"></div>
+    <h1>Network<span class="dot">.</span>Dashboard</h1>
+    <p>مراقبة الأجهزة المتصلة على الشبكة المحلية</p>
+  </header>
+
+  <!-- ===== شريط الإحصائيات ===== -->
+  <section class="stats">
+    <div class="stat-card">
+      <div class="num" id="totalCount">0</div>
+      <div class="label">إجمالي الأجهزة</div>
+    </div>
+    <div class="stat-card online">
+      <div class="num" id="onlineCount">0</div>
+      <div class="label">متصلة</div>
+    </div>
+    <div class="stat-card offline">
+      <div class="num" id="offlineCount">0</div>
+      <div class="label">غير متصلة</div>
+    </div>
+  </section>
+
+  <!-- ===== البحث والفلترة ===== -->
+  <section class="controls">
+    <input type="text" id="search" placeholder="ابحث بالاسم أو الـ IP...">
+    <select id="statusFilter">
+      <option value="all">كل الحالات</option>
+      <option value="online">متصل</option>
+      <option value="offline">غير متصل</option>
+      <option value="warning">بطيء</option>
+    </select>
+  </section>
+
+  <!-- ===== شبكة كروت الأجهزة (تُملأ عبر JavaScript) ===== -->
+  <main class="grid" id="grid"></main>
+
+  <script src="script.js"></script>
+</body>
+</html>

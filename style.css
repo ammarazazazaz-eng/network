@@ -1,0 +1,223 @@
+/* ===== نظام الألوان والخطوط (Design Tokens) ===== */
+:root {
+  --bg: #0a0e1a;
+  --panel: #121826;
+  --panel-2: #17203355;
+  --border: #232f45;
+  --text: #e2e8f0;
+  --text-dim: #7086a3;
+  --accent: #38bdf8;      /* أزرق - اللون الأساسي */
+  --online: #34d399;      /* أخضر - جهاز شغال */
+  --offline: #f87171;     /* أحمر - جهاز مقطوع */
+  --warning: #fbbf24;     /* أصفر - تحذير/تأخير */
+  --radius: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  padding: 32px 24px 80px;
+}
+
+/* ===== الهيدر + عنصر التوقيع (Signature): خط مسح الشبكة المتحرك ===== */
+.header {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  padding: 28px 32px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #38bdf822, transparent);
+  animation: sweep 3.5s linear infinite;
+}
+
+@keyframes sweep {
+  0%   { left: -30%; }
+  100% { left: 100%; }
+}
+
+.header h1 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 26px;
+  letter-spacing: -0.5px;
+  position: relative;
+  z-index: 1;
+}
+
+.header h1 .dot {
+  color: var(--accent);
+}
+
+.header p {
+  color: var(--text-dim);
+  font-size: 14px;
+  margin-top: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== شريط الإحصائيات ===== */
+.stats {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.stat-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.stat-card .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.stat-card .label {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.stat-card.online .num { color: var(--online); }
+.stat-card.offline .num { color: var(--offline); }
+
+/* ===== شريط البحث والفلترة ===== */
+.controls {
+  max-width: 1100px;
+  margin: 0 auto 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.controls input,
+.controls select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+
+.controls input {
+  flex: 1;
+}
+
+.controls input:focus,
+.controls select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ===== شبكة كروت الأجهزة ===== */
+.grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: #37455e;
+  transform: translateY(-2px);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.card-top .name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.badge {
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 3px 8px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.badge.online { color: var(--online); background: #34d39918; }
+.badge.online::before { background: var(--online); box-shadow: 0 0 6px var(--online); }
+
+.badge.offline { color: var(--offline); background: #f8717118; }
+.badge.offline::before { background: var(--offline); }
+
+.badge.warning { color: var(--warning); background: #fbbf2418; }
+.badge.warning::before { background: var(--warning); }
+
+.card-row {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text-dim);
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-top: 1px dashed var(--panel-2);
+}
+
+.card-row span:last-child {
+  color: var(--text);
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 60px 20px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@media (max-width: 640px) {
+  .stats { grid-template-columns: 1fr; }
+  .controls { flex-direction: column; }
+}
